@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Poiret+One&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background-color: burlywood;
+}
+
+.container {
+    padding: 2rem;
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: #222;
+    text-shadow: 1px 1px 1px #000f00be;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid sienna;
+    background-color: sandybrown;
+    padding: .8rem 1.5rem;
+    font-size: 1.1rem;
+    border-radius: .7rem;
+    -webkit-border-radius: .7rem;
+    -moz-border-radius: .7rem;
+    -ms-border-radius: .7rem;
+    -o-border-radius: .7rem;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: #222;
+    transition: all .3s linear;
+    -webkit-transition: all .3s linear;
+    -moz-transition: all .3s linear;
+    -ms-transition: all .3s linear;
+    -o-transition: all .3s linear;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .2rem;
+
+    &:hover {
+        background-color: rgb(243, 145, 59);
+    }
+}
+
+.write-note--container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(15px);
+    background-color: #222222a3;
+    scale: 0;
+    transition: all .3s linear;
+    -webkit-transition: all .3s linear;
+    -moz-transition: all .3s linear;
+    -ms-transition: all .3s linear;
+    -o-transition: all .3s linear;
+
+    & i {
+        font-size: 1.7rem;
+        cursor: pointer;
+        position: absolute;
+        top: 18%;
+        right: 35%;
+        color: #333;
+        transition: all .3s linear;
+        -webkit-transition: all .3s linear;
+        -moz-transition: all .3s linear;
+        -ms-transition: all .3s linear;
+        -o-transition: all .3s linear;
+
+        &:hover {
+            color: #111;
+        }
+    }
+
+    & .write-content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 1.1rem;
+        height: fit-content;
+        padding: .5rem;
+
+        & p {
+            position: relative;
+            width: 410px;
+            height: 250px;
+            background-color: #ffffffe2;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 1.1rem;
+            text-transform: capitalize;
+            color: #222;
+            outline: none;
+            padding: 1rem .7rem;
+            border-radius: .5rem;
+            -webkit-border-radius: .5rem;
+            -moz-border-radius: .5rem;
+            -ms-border-radius: .5rem;
+            -o-border-radius: .5rem;
+        }
+
+        span {
+            position: absolute;
+            top: -1%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: darkred;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 1.1rem;
+            text-transform: capitalize;
+            display: none;
+            -webkit-transform: translate(-50%, -50%);
+            -moz-transform: translate(-50%, -50%);
+            -ms-transform: translate(-50%, -50%);
+            -o-transform: translate(-50%, -50%);
+        }
+
+        & button {
+            color: white;
+            background-color: #333;
+            border: none;
+
+            &:hover {
+                background-color: #111;
+            }
+        }
+
+        &::before {
+            content: "Write Note✨";
+            font-family: "Poiret One", sans-serif;
+            font-weight: 600;
+            display: grid;
+            place-items: center;
+            width: 130px;
+            height: 130px;
+            background-color: sienna;
+            position: absolute;
+            left: -70px;
+            top: -70px;
+            border-radius: 50%;
+            -webkit-border-radius: 50%;
+            -moz-border-radius: 50%;
+            -ms-border-radius: 50%;
+            -o-border-radius: 50%;
+        }
+    }
+
+    & img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        -webkit-transform: translate(-50%, -50%);
+        -moz-transform: translate(-50%, -50%);
+        -ms-transform: translate(-50%, -50%);
+        -o-transform: translate(-50%, -50%);
+        /* width: 200px; */
+        display: none;
+    }
+}
+
+.notes-container {
+    width: 100%;
+    background-color: sienna;
+    padding: 1rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+
+    .note {
+        display: flex;
+
+        & .delete {
+            cursor: pointer;
+            max-height: 75px;
+            background-color: #222;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: .8rem;
+            border-bottom-right-radius: .3rem;
+            border-top-right-radius: .3rem;
+            border-block: 1px solid #000;
+
+            & i {
+                color: red;
+                font-size: 1.6rem;
+            }
+        }
+    }
+
+    & p {
+        min-height: 75px;
+        outline: none;
+        flex: 1;
+        background-color: #222;
+        border-block: 1px solid #000;
+        border-bottom-left-radius: .3rem;
+        border-top-left-radius: .3rem;
+        border-left: 1px solid #000;
+        border-right: 1px solid #fffc;
+        padding: .5rem 1rem;
+        color: white;
+        font-size: 1.4rem;
+        font-weight: 400;
+        font-family: "Poiret One", sans-serif;
+        overflow: auto;
+        text-transform: capitalize;
+        max-height: 75px;
+    }
+}
