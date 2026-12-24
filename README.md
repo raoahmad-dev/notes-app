@@ -8,13 +8,14 @@ A simple JavaScript-based web application that allows users to create, view, and
 
 ## ✨ Features
 
-- **Add Notes:** Create new notes through an interactive note editor.
-- **Empty Input Validation:** Display a temporary error message and highlight the input field when an empty note is submitted.
-- **Duplicate Prevention:** Use JavaScript `Set` to prevent exact duplicate notes from being saved.
-- **Persistent Storage (`localStorage`):** Save notes in the browser and retain them across page reloads.
-- **Dynamic Rendering:** Generate and display saved notes dynamically using JavaScript DOM manipulation.
-- **Delete Notes:** Remove notes using event delegation and array filtering.
-- **Case-Insensitive Deletion:** Compare note text without considering letter case when deleting notes.
+- Add and delete notes through an interactive editor
+- Empty input validation with temporary error feedback
+- Duplicate prevention using `Set`
+- Dynamic DOM rendering and event delegation
+
+## Known Limitations
+- Delete matches text case-insensitively rather than by unique ID, which can cause collisions on similar notes
+- No `try/catch` around `JSON.parse` for corrupted `localStorage` entries
 
 ## 🛠️ Technologies Used
 
