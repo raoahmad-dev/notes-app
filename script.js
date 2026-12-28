@@ -7,6 +7,7 @@ const addNewNoteBtn = document.querySelector(".new-note");
 // * Open container
 openNoteBtn.addEventListener("click", () => {
     openContainer.style.scale = 1;
+    inputTag.focus();
 });
 
 // * close container
@@ -41,8 +42,13 @@ addNewNoteBtn.addEventListener("click", () => {
 let displayNoteContainer = document.querySelector(".notes-container");
 function renderData() {
     let localStorageVal = JSON.parse(localStorage.getItem("notes"));
-    if (!localStorageVal) return;
+    if(!localStorageVal) return;
+    if (localStorageVal.length === 0){
+        displayNoteContainer.innerHTML = "<h2 class='no-notes'>No Notes Found</h2>";
+        return;
+    }
     displayNoteContainer.innerHTML = "";
+    console.log(localStorageVal);
     localStorageVal.forEach((note) => {
         let noteDiv = document.createElement("div");
         noteDiv.classList.add("note");
@@ -75,6 +81,7 @@ displayNoteContainer.addEventListener("click", (e) => {
             return target !== lowerCaseNote;
         });
         localStorage.setItem("notes", JSON.stringify(filterValue));
+        notesArr = filterValue;
         renderData();
     }
 
